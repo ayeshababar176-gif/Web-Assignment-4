@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quick Bite Restaurant | Order Online</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Quick Bite Restaurant</h1><p>Build your meal, see the price as you go.</p></header>
+<main>
+<section aria-labelledby="cust-h">
+<h2 id="cust-h">Your details</h2>
+<form id="customer-form" novalidate>
+<div class="field"><label for="cname">Customer name</label>
+<input type="text" id="cname" autocomplete="off"><span class="err" id="err-cname"></span></div>
+<div class="field"><label for="phone">Contact number</label>
+<input type="text" id="phone" placeholder="0300-1234567" inputmode="tel" autocomplete="off"><span class="err" id="err-phone"></span></div>
+<div class="field"><label for="otype">Order type</label>
+<select id="otype"><option value="">-- Select --</option><option>Dine-in</option><option>Takeaway</option><option>Home Delivery</option></select>
+<span class="err" id="err-otype"></span></div>
+<button type="submit" id="start-btn">Start Order</button>
+</form>
+</section>
+
+<section id="menu-section" aria-labelledby="menu-h" hidden>
+<h2 id="menu-h">Choose your meal</h2>
+<form id="menu-form" novalidate>
+<div id="menu-container"></div>
+<div class="field qty"><label for="qty">Number of meals (1 to 10)</label>
+<input type="number" id="qty" min="1" max="10" value="1"><span class="err" id="err-qty"></span></div>
+<p class="subtotal">Live subtotal: <strong id="live-subtotal">Rs. 0</strong></p>
+<p class="err" id="err-order" role="alert"></p>
+<button type="submit" id="place-btn">Place Order</button>
+<button type="button" id="reset-btn" class="secondary">Reset</button>
+</form>
+</section>
+</main>
+
+<div id="modal" class="modal" hidden>
+<div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+<div class="modal-head"><h2 id="modal-title">Order Summary</h2><button type="button" id="modal-x" class="x" aria-label="Close">&times;</button></div>
+<p id="m-customer"></p><p id="m-type"></p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Category</th><th>Selected item</th><th>Unit price</th><th>Total price</th></tr></thead>
+<tbody id="m-items"></tbody></table></div>
+<dl class="bill">
+<dt>Subtotal</dt><dd id="m-subtotal"></dd>
+<dt id="m-discount-label">Discount</dt><dd id="m-discount"></dd>
+<dt>Delivery charges</dt><dd id="m-delivery"></dd>
+<dt class="final">Final payable amount</dt><dd class="final" id="m-final"></dd>
+</dl>
+<p id="m-confirm" class="confirmed" role="status" hidden></p>
+<div class="modal-actions"><button type="button" id="modify-btn" class="secondary">Modify Order</button><button type="button" id="confirm-btn">Confirm Order</button></div>
+</div></div>
+<script src="script.js"></script>
+</body></html>
